@@ -1,0 +1,21 @@
+:root{--sky:#bfe6fb;--green:#bfe3c0;--cream:#fff9ea;--yellow:#ffd35c;--navy:#14264a}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.6 system-ui,sans-serif;color:var(--navy);background:linear-gradient(var(--sky),var(--cream) 45%,var(--green));min-height:100vh}
+header{display:flex;gap:10px;align-items:center;padding:12px 20px;background:var(--cream)}
+header img{height:44px}header .btn{margin:0 0 0 auto;width:auto}
+main{max-width:1000px;margin:auto;padding:20px}
+h1{line-height:1.2;margin:.4em 0}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 20px #14264a1f;margin-bottom:18px;animation:masuk .3s}
+.login{max-width:560px;margin:auto;text-align:center}
+.banner{width:100%;border-radius:16px}
+label{display:block;font-weight:700;margin-top:12px}
+input{width:100%;font:inherit;padding:12px;border:2px solid var(--sky);border-radius:12px;text-align:center}
+.btn{font:700 18px system-ui;width:100%;margin-top:12px;padding:13px 22px;border:0;border-radius:14px;background:var(--yellow);color:var(--navy);cursor:pointer}
+.btn.alt{background:var(--green)}.btn:disabled{opacity:.6}
+.kode{font:700 36px monospace;letter-spacing:4px}
+progress{width:100%;height:14px;accent-color:#3f9d5a}
+.ikon{font-size:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+footer{text-align:center;padding:18px;font-size:16px}
+[hidden]{display:none!important}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}}
