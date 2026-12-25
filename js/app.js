@@ -67,13 +67,15 @@ async function beranda() {
   <div class="grid">${PERTEMUAN.map((m, i) => `<article class="card"><div class="ikon">${m[2]}</div>
   <small>PERTEMUAN ${i + 1} · 2 JP</small><h3>${m[0]}</h3><p>${m[1]}</p>
   <p><b>${d.progres[i] >= 100 ? 'Selesai' : d.progres[i] ? 'Sedang Belajar' : 'Belum Mulai'}</b> · ${d.progres[i]}%</p>
-  <progress max="100" value="${d.progres[i]}"></progress>${i > 1 ? '' : `<button class="btn" data-buka="${i}">${d.progres[i] ? 'Buka Materi Lagi' : 'Buka Materi'}</button>` + (d.progres[i] >= 60 ? `<button class="btn alt" data-kuis="${i + 1}">Kerjakan Kuis</button>` : '')}</article>`).join('')}</div>
+  <progress max="100" value="${d.progres[i]}"></progress>${`<button class="btn" data-buka="${i}">${d.progres[i] ? 'Buka Materi Lagi' : 'Buka Materi'}</button>` + (d.progres[i] >= 60 ? `<button class="btn alt" data-kuis="${i + 1}">Kerjakan Kuis</button>` : '')}</article>`).join('')}</div>
+  ${d.progres[2] >= 100 ? '<button class="btn" id="akhir">Final Assessment</button>' : ''}
   <button class="btn alt" id="keluar">Keluar</button>`;
   app.querySelectorAll('[data-buka]').forEach(x => x.onclick = () => {
     const i = +x.dataset.buka;
-    d.progres[i] ? [materi, materi2][i]() : awal(i + 1);
+    d.progres[i] ? [materi, materi2, proyek][i]() : awal(i + 1);
   });
   app.querySelectorAll('[data-kuis]').forEach(x => x.onclick = () => kuis(+x.dataset.kuis));
+  if ($('akhir')) $('akhir').onclick = () => kuis(4);
   $('keluar').onclick = async () => {
     try { await api('logout', { token: token() }); } catch (e) { /* sesi lokal tetap dihapus */ }
     sessionStorage.clear(); login();
