@@ -37,20 +37,23 @@ const SOAL_AWAL = [
   'Menurutmu, bagaimana mengatakan "yang paling cepat" dalam bahasa Inggris?'
 ];
 
-function awal() {
+const AWAL2 = ['Amati jerapah, gajah, dan rusa. Hewan mana yang paling tinggi?', 'Apa perbedaan ukuran gajah dan semut?', 'Mengapa hewan paling besar belum tentu paling cepat?', 'Bola basket, bola tenis, kelereng: mana yang paling kecil? Mengapa?', 'Bagaimana kamu menjelaskan pengamatanmu dalam bahasa Inggris?'];
+
+function awal(p = 1) {
+  const soal = p === 2 ? AWAL2 : SOAL_AWAL;
   app.innerHTML = `<section class="card"><h2>Before We Learn – Pengetahuan Awal</h2>
-  <div class="foto">${foto('elephant', 'Elephant (gajah)')}${foto('deer', 'Deer (rusa)')}${foto('rabbit', 'Rabbit (kelinci)')}</div>
-  ${SOAL_AWAL.map((q, i) => `<label for="j${i}">${i + 1}. ${q}</label>${i ? `<textarea id="j${i}" maxlength="300"></textarea>`
-    : '<select id="j0"><option value="">Pilih</option><option value="rusa">Deer</option><option value="gajah">Elephant</option><option value="kelinci">Rabbit</option></select>'}`).join('')}
+  <div class="foto">${foto('elephant', 'Elephant (gajah)')}${foto('deer', 'Deer (rusa)')}${p === 2 ? foto('giraffe', 'Giraffe (jerapah)') : foto('rabbit', 'Rabbit (kelinci)')}</div>
+  ${soal.map((q, i) => `<label for="j${i}">${i + 1}. ${q}</label>${i ? `<textarea id="j${i}" maxlength="300"></textarea>`
+    : `<select id="j0"><option value="">Pilih</option><option value="rusa">Deer</option><option value="gajah">Elephant</option>${p === 2 ? '<option value="jerapah">Giraffe</option>' : '<option value="kelinci">Rabbit</option>'}</select>`}`).join('')}
   <button class="btn" id="kirim">Kirim Jawaban</button><p id="pesan" role="alert"></p></section>`;
   $('kirim').onclick = e => {
-    const jawaban = SOAL_AWAL.map((_, i) => $('j' + i).value.trim());
+    const jawaban = soal.map((_, i) => $('j' + i).value.trim());
     if (jawaban.some(x => !x)) return pesan('Jawab semua pertanyaan dulu.');
     kirim(e.target, async () => {
-      const h = await api('diagnostic', { token: token(), jawaban });
+      const h = await api('diagnostic', { token: token(), p, jawaban });
       app.innerHTML = `<section class="card"><h2>Nilai awal sementara: ${h.nilai}</h2><p>Ini untuk mengetahui kemampuan awalmu, bukan nilai akhir. Guru akan memeriksa jawaban terbukamu.</p>
       <ol>${h.detail.map(d => `<li>${d.skor}/4 – ${esc(d.saran)}</li>`).join('')}</ol><button class="btn" id="ke">Mulai Materi</button></section>`;
-      $('ke').onclick = materi;
+      $('ke').onclick = p === 2 ? materi2 : materi;
     });
   };
 }
@@ -109,5 +112,5 @@ function materi() {
   $('cek').onclick = () => nilai(2, kalimat.join(' ') === 'The giraffe is the tallest', 'f2');
   $('ulang').onclick = () => { kalimat.length = 0; $('susun').textContent = $('f2').textContent = ''; semua('[data-s]').forEach(b => b.disabled = false); };
   semua('[data-g]').forEach(b => b.onclick = () => nilai(3, b.dataset.g === '2', 'f3'));
-  $('selesai').onclick = e => kirim(e.target, async () => { await api('materiSelesai', { token: token() }); await beranda(); });
+  $('selesai').onclick = e => kirim(e.target, async () => { await api('materiSelesai', { token: token(), p: 1 }); await beranda(); });
 }
