@@ -39,11 +39,13 @@ const SOAL_AWAL = [
 
 const AWAL2 = ['Amati jerapah, gajah, dan rusa. Hewan mana yang paling tinggi?', 'Apa perbedaan ukuran gajah dan semut?', 'Mengapa hewan paling besar belum tentu paling cepat?', 'Bola basket, bola tenis, kelereng: mana yang paling kecil? Mengapa?', 'Bagaimana kamu menjelaskan pengamatanmu dalam bahasa Inggris?'];
 
+const AWAL3 = ['Hewan apa yang ingin kamu tampilkan pada poster?', 'Sifat apa yang akan kamu bandingkan?', 'Mengapa gambar pada poster harus sesuai dengan kalimat?', 'Buat satu kalimat menggunakan "the biggest".', 'Bagaimana membuktikan suatu hewan paling tinggi dalam kelompok gambar?'];
+
 function awal(p = 1) {
-  const soal = p === 2 ? AWAL2 : SOAL_AWAL;
+  const soal = p === 3 ? AWAL3 : p === 2 ? AWAL2 : SOAL_AWAL;
   app.innerHTML = `<section class="card"><h2>Before We Learn – Pengetahuan Awal</h2>
   <div class="foto">${foto('elephant', 'Elephant (gajah)')}${foto('deer', 'Deer (rusa)')}${p === 2 ? foto('giraffe', 'Giraffe (jerapah)') : foto('rabbit', 'Rabbit (kelinci)')}</div>
-  ${soal.map((q, i) => `<label for="j${i}">${i + 1}. ${q}</label>${i ? `<textarea id="j${i}" maxlength="300"></textarea>`
+  ${soal.map((q, i) => `<label for="j${i}">${i + 1}. ${q}</label>${i || p === 3 ? `<textarea id="j${i}" maxlength="300"></textarea>`
     : `<select id="j0"><option value="">Pilih</option><option value="rusa">Deer</option><option value="gajah">Elephant</option>${p === 2 ? '<option value="jerapah">Giraffe</option>' : '<option value="kelinci">Rabbit</option>'}</select>`}`).join('')}
   <button class="btn" id="kirim">Kirim Jawaban</button><p id="pesan" role="alert"></p></section>`;
   $('kirim').onclick = e => {
@@ -53,7 +55,7 @@ function awal(p = 1) {
       const h = await api('diagnostic', { token: token(), p, jawaban });
       app.innerHTML = `<section class="card"><h2>Nilai awal sementara: ${h.nilai}</h2><p>Ini untuk mengetahui kemampuan awalmu, bukan nilai akhir. Guru akan memeriksa jawaban terbukamu.</p>
       <ol>${h.detail.map(d => `<li>${d.skor}/4 – ${esc(d.saran)}</li>`).join('')}</ol><button class="btn" id="ke">Mulai Materi</button></section>`;
-      $('ke').onclick = p === 2 ? materi2 : materi;
+      $('ke').onclick = [materi, materi2, proyek][p - 1];
     });
   };
 }
