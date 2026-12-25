@@ -67,9 +67,10 @@ async function beranda() {
   <div class="grid">${PERTEMUAN.map((m, i) => `<article class="card"><div class="ikon">${m[2]}</div>
   <small>PERTEMUAN ${i + 1} · 2 JP</small><h3>${m[0]}</h3><p>${m[1]}</p>
   <p><b>${d.progres[i] >= 100 ? 'Selesai' : d.progres[i] ? 'Sedang Belajar' : 'Belum Mulai'}</b> · ${d.progres[i]}%</p>
-  <progress max="100" value="${d.progres[i]}"></progress>${i ? '' : '<button class="btn" id="buka1">' + (d.progres[0] ? 'Lanjutkan Materi' : 'Buka Materi') + '</button>'}</article>`).join('')}</div>
+  <progress max="100" value="${d.progres[i]}"></progress>${i ? '' : '<button class="btn" id="buka1">' + (d.progres[0] ? 'Lanjutkan Materi' : 'Buka Materi') + '</button>' + (d.progres[0] >= 60 ? '<button class="btn alt" id="kuis1">Kerjakan Kuis</button>' : '')}</article>`).join('')}</div>
   <button class="btn alt" id="keluar">Keluar</button>`;
   $('buka1').onclick = d.progres[0] ? materi : awal;
+  if ($('kuis1')) $('kuis1').onclick = kuis;
   $('keluar').onclick = async () => {
     try { await api('logout', { token: token() }); } catch (e) { /* sesi lokal tetap dihapus */ }
     sessionStorage.clear(); login();

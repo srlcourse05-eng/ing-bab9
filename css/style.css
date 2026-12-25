@@ -26,3 +26,6 @@ textarea,select{width:100%;font:inherit;padding:10px;border:2px solid var(--sky)
 .kata{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .kata button,.chip{font:inherit;color:var(--navy);background:var(--cream);border:2px solid var(--sky);border-radius:12px;padding:8px 14px;margin:4px;cursor:pointer}
 .kata b{display:block}.chip:disabled{opacity:.5}.kode2{font-weight:700;min-height:1.6em}
+.no{min-width:44px;margin:2px;padding:4px}.no.isi{background:var(--green)}.no[aria-current]{border-color:var(--navy)}
+.opsi{display:block;width:100%;text-align:left;font:inherit;color:var(--navy);background:var(--cream);border:2px solid var(--sky);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.opsi.pilih{background:var(--yellow);border-color:var(--navy)}
