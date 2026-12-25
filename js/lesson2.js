@@ -23,8 +23,8 @@ function materi2() {
   <section class="card"><h2>Animals and Things – The Biggest, Tallest, Fastest, Smallest</h2><p>2 JP. Tujuan: mengenali sifat paling, membaca informasi visual, dan menulis kalimat.</p>
   <h3>A. Animal Comparison</h3><div class="kata">${HEWAN.map((h, i) => `<div class="card">${foto(h[0], `${h[0]} (${h[1]})`)}<button class="chip" data-h="${i}">Explore</button><p></p></div>`).join('')}</div></section>
   <section class="card"><h3>B. Compare the Animals</h3><p>Panjang batang hanya perkiraan. Ukuran dan kecepatan hewan dapat bervariasi.</p>
-  ${GRUP.map((g, i) => `<h4>${g[0]}</h4><div id="g${i}">${grafik(g[1])}</div><button class="chip" data-g="${i}">Show Comparison</button><p id="t${i}"></p>`).join('')}</section>
-  <section class="card"><h3>C. Things Comparison</h3>${BENDA.map(b => `<h4>${b[0]}</h4>${grafik(b[2].map((n, i) => [n, i === b[3] ? (/smallest|shortest/.test(b[1]) ? 20 : 95) : (/smallest|shortest/.test(b[1]) ? 70 : 50)]), b[3])}<p>${b[1]}</p>`).join('')}</section>
+  <div class="petak">${GRUP.map((g, i) => `<div><h4>${g[0]}</h4><div id="g${i}">${grafik(g[1])}</div><button class="chip" data-g="${i}">Show Comparison</button><p id="t${i}"></p></div>`).join('')}</div></section>
+  <section class="card"><h3>C. Things Comparison</h3><div class="petak">${BENDA.map(b => `<div><h4>${b[0]}</h4>${grafik(b[2].map((n, i) => [n, i === b[3] ? (/smallest|shortest/.test(b[1]) ? 20 : 95) : (/smallest|shortest/.test(b[1]) ? 70 : 50)]), b[3])}<p>${b[1]}</p></div>`).join('')}</div></section>
   <section class="card"><h3>D. Reading: A Visit to the Safari Park</h3><p>${BACAAN}</p><button class="chip" id="dengar">Listen</button>
   <p><b>Kosakata:</b> visit = mengunjungi, sees = melihat, family = keluarga, of = dari.</p>
   <details><summary>Terjemahan</summary><p>Rina mengunjungi taman safari bersama keluarganya. Ia melihat gajah, jerapah, dan rusa. Gajah paling besar di antara ketiganya. Jerapah paling tinggi. Rina juga melihat citah, hewan tercepat di taman itu.</p></details></section>

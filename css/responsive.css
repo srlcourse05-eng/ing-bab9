@@ -1,1 +1,43 @@
-@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:12px}h1{font-size:26px}}
+/* PC, IFP, HP */
+body{display:flex;flex-direction:column;min-height:100dvh;font-size:clamp(16px,.6vw + 11px,26px)}
+header{padding:8px clamp(12px,2vw,32px)}
+main{flex:1;width:100%;max-width:min(96vw,1800px);padding:clamp(10px,1.5vw,28px);display:flex;flex-direction:column;justify-content:safe center}
+.btn,.chip,.opsi,input,textarea,select{font-size:inherit;min-height:48px}
+footer{padding:8px;font-size:.85em}
+.card{padding:clamp(14px,1.6vw,30px);margin-bottom:clamp(10px,1.2vw,22px)}
+.login{width:100%;max-width:min(94vw,48rem);margin:auto}
+.banner{max-height:52vh;object-fit:cover}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:clamp(10px,1.2vw,22px)}
+.grid .card{display:flex;flex-direction:column}.grid .card progress{margin-top:auto;flex:none}
+.kata{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.kata svg{width:100%;height:auto;max-height:9rem}
+.kata .card{margin:0;padding:10px;text-align:center}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.foto{flex-wrap:wrap}.foto figure{min-width:9rem}
+svg[viewBox^="0 0 320"]{max-width:44rem;display:block}
+.petak{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:14px}
+.petak>div{background:var(--cream);border-radius:14px;padding:12px}
+@media(min-width:900px){
+ .login:has(.banner:not([hidden])){max-width:min(94vw,90rem);display:grid;grid-template-columns:1.3fr 1fr;column-gap:28px;align-content:center}
+ .login:has(.banner:not([hidden]))>*{grid-column:2}
+ .login:has(.banner:not([hidden]))>.banner{grid-column:1;grid-row:1/span 12;height:100%;max-height:72vh}
+ .opsi{display:inline-block;width:calc(50% - 8px);margin:4px;vertical-align:top}
+ section:has(>#poster){display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}
+ section:has(>#poster)>*{grid-column:1}
+ section:has(>#poster)>h2{grid-column:1/-1}
+ section:has(>#poster)>#poster{grid-column:2;grid-row:2/span 30;align-self:start;position:sticky;top:12px;max-width:100%;max-height:90vh;width:auto}
+}
+@media(max-width:600px){
+ main{max-width:100%;padding:8px}h1{font-size:1.5em}header .btn{font-size:14px;padding:8px}
+ .kata{grid-template-columns:repeat(2,1fr)}
+}
+@media print{body{display:block;min-height:0}}
+/* beranda ringkas */
+.card h1,.card h2,.card h3{margin:.15em 0}.card p{margin:.3em 0}
+.grid .ikon{font-size:2em;line-height:1.2}
+@media(min-width:900px){
+ .card:not(.login):has(>h1){display:grid;grid-template-columns:1fr 1fr;column-gap:32px;grid-auto-flow:row dense;align-content:start}
+ .card:not(.login):has(>h1)>.banner{grid-column:1/-1;max-height:26vh}
+ .card:not(.login):has(>h1)>:is(h2,h1,h1+p){grid-column:1}
+ .card:not(.login):has(>h1)>:is(h3,h3~*){grid-column:2}
+}
