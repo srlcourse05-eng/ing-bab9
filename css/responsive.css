@@ -41,3 +41,7 @@ svg[viewBox^="0 0 320"]{max-width:44rem;display:block}
  .card:not(.login):has(>h1)>:is(h2,h1,h1+p){grid-column:1}
  .card:not(.login):has(>h1)>:is(h3,h3~*){grid-column:2}
 }
+.banner{object-fit:contain;background:#bfe6fb}
+.kata img{width:100%;max-height:8rem}
+.banding{display:flex;align-items:flex-end;gap:4px;min-height:6rem}.banding img{min-width:0;height:auto}
+.benda{display:block;width:100%;max-width:12rem;margin:auto}

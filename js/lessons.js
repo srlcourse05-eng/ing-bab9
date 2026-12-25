@@ -1,4 +1,4 @@
-const foto = (f, nama) => `<figure><img src="assets/images/${f}.webp" alt="${nama}" onerror="this.hidden=true"><figcaption>${nama}</figcaption></figure>`;
+const foto = (f, nama) => `<figure><img src="assets/images/${f}.svg" alt="${nama}" onerror="this.hidden=true"><figcaption>${nama}</figcaption></figure>`;
 const bicara = t => {
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -20,6 +20,7 @@ const KATA = [
   ['old', 'oldest', 'paling tua', T, 0, 'Grandpa is the oldest.'],
   ['large', 'largest', 'paling besar', B, 0, 'This box is the largest.']
 ];
+const IKON = ['elephant','mouse','giraffe','rabbit','cheetah','turtle','pencil','mouse','elephant','bag'];
 const EJAAN = [
   ['Umumnya tambah -est', ['tall', 'tall + est', 'tallest']],
   ['Berakhiran e: tambah -st', ['large', 'large + st', 'largest']],
@@ -66,9 +67,9 @@ function materi() {
   <section class="card"><h2>Superlative Adjectives – The Biggest, The Tallest, The Fastest</h2><p>2 JP. Tujuan: memahami fungsi superlative adjectives, pola the + adjective-est, mengubah kata sifat, dan membuat kalimat.</p>
   <h3>A. What Are Superlative Adjectives?</h3><p>Kata sifat untuk menyatakan yang <b>paling</b> dalam suatu kelompok (tiga atau lebih).</p>
   <p>The elephant is the biggest animal in the picture.<br>The giraffe is the tallest animal in the picture.<br>The cheetah is the fastest animal in the picture.<br>The mouse is the smallest animal in the picture.</p>
-  <h3>B. Pola Dasar</h3><p class="pola"><span>Subject</span><span>is</span><span>the</span><span>adjective-est</span></p><p class="pola"><span>The giraffe</span><span>is</span><span>the</span><span>tallest</span></p></section>
+  <div class="foto">${foto('elephant','The biggest')}${foto('giraffe','The tallest')}${foto('cheetah','The fastest')}${foto('mouse','The smallest')}</div><h3>B. Pola Dasar</h3><p class="pola"><span>Subject</span><span>is</span><span>the</span><span>adjective-est</span></p><p class="pola"><span>The giraffe</span><span>is</span><span>the</span><span>tallest</span></p></section>
   <section class="card"><h3>C. Vocabulary</h3><p>Klik kartu untuk melihat perubahannya dan mendengar contoh.</p>
-  <div class="kata">${KATA.map((k, i) => `<button data-k="${i}">${gbr(k[3], k[4])}<b>${k[0]}</b></button>`).join('')}</div></section>
+  <div class="kata">${KATA.map((k, i) => `<button data-k="${i}"><img src="assets/images/${IKON[i]}.svg" alt="${IKON[i]}">${gbr(k[3], k[4])}<b>${k[0]}</b></button>`).join('')}</div></section>
   <section class="card"><h3>D. Spelling Rules</h3><p>Tidak semua kata sifat memakai -est (contoh: the most beautiful). Klik untuk melihat perubahan bertahap.</p>
   ${EJAAN.map((e, i) => `<p>${e[0]}: <button class="chip" data-e="${i}">${e[1][0]}</button></p>`).join('')}</section>
   <section class="card"><h3>E1. Pasangkan</h3><p>Seret kata ke bentuknya, atau ketuk kata lalu ketuk tujuannya.</p>

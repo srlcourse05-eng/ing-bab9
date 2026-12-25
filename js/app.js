@@ -6,42 +6,24 @@ const PERTEMUAN = [
   ['Hewan dan Benda dengan Sifat Paling', 'The biggest, tallest, fastest, smallest', '🔍'],
   ['Mini Poster & Asesmen Sumatif', 'My Superlative Animals and Things', '🎨']
 ];
-const banner = '<img class="banner" src="assets/images/savana.webp" alt="Gajah, jerapah, rusa, cheetah, dan hewan kecil di savana" onerror="this.hidden=true">';
-let requestId = crypto.randomUUID();
+const banner = '<img class="banner" src="assets/images/savana.svg" alt="Gajah, jerapah, rusa, cheetah, dan hewan kecil di savana" onerror="this.hidden=true">';
 
 function login() {
-  const pernah = localStorage.getItem('pernah');
   app.innerHTML = `<section class="card login">${banner}
   <h1>THE ELEPHANT IS THE BIGGEST</h1><p>English Digital Book – Grade 5</p>
   <label for="nama">Nama Pengguna</label><input id="nama" maxlength="40" autocomplete="off">
   <button class="btn" id="mulai">Mulai Belajar</button>
-  <button class="btn alt" id="buka">${pernah ? 'Lanjutkan Belajar' : 'Sudah punya kode?'}</button>
-  <div id="lanjut" hidden><label for="kode">Kode Siswa</label><input id="kode" maxlength="8" autocomplete="off">
-  <button class="btn" id="masuk">Masuk</button></div>
   <p id="pesan" role="alert"></p></section>`;
-  $('buka').onclick = () => { $('lanjut').hidden = false; $('kode').focus(); };
   $('mulai').onclick = e => {
     const nama = $('nama').value.trim();
     if (nama.length < 2) return pesan('Isi nama pengguna terlebih dahulu (minimal 2 huruf).');
-    kirim(e.target, async () => {
-      const d = await api('register', { nama, requestId });
-      requestId = crypto.randomUUID();
-      simpan(d.token);
-      app.innerHTML = `<section class="card login"><h2>Catat kode siswamu!</h2><p class="kode">${esc(d.kode)}</p>
-      <p>Kode ini dipakai untuk melanjutkan belajar.</p><button class="btn" id="ok">Sudah saya catat</button></section>`;
-      $('ok').onclick = beranda;
-    });
-  };
-  $('masuk').onclick = e => {
-    const kode = $('kode').value.trim();
-    if (!kode) return pesan('Isi kode siswa terlebih dahulu.');
-    kirim(e.target, async () => { simpan((await api('resume', { kode })).token); await beranda(); });
+    kirim(e.target, async () => { simpan((await api('register', { nama })).token); await beranda(); });
   };
 }
 
 const $ = id => document.getElementById(id);
 const pesan = t => { $('pesan').textContent = t; };
-const simpan = t => { sessionStorage.setItem('token', t); localStorage.setItem('pernah', '1'); };
+const simpan = t => { sessionStorage.setItem('token', t); };
 
 async function kirim(btn, fn) {
   btn.disabled = true; pesan('Memproses...');
